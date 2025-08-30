@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <a href="#rooms">See Our Rooms</a>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TED'S EATERY HOTEL</title>
+  <meta name="description" content="Hotel website with food menu, online ordering with delivery, accommodation booking, and special offers. Welcoming guests from within and abroad." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0c0f14; --card:#11161e; --muted:#7f8ea3; --brand:#2dd4bf; --brand-2:#60a5fa; --text:#e6edf5; --accent:#fbbf24; --danger:#ef4444;
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    header{position:sticky;top:0;z-index:40;background:rgba(12,15,20,.7);backdrop-filter: blur(10px);border-bottom:1px solid #1f2632}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#00110f;font-weight:800}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0;flex-wrap:wrap}
+    nav a{padding:10px 12px;border-radius:10px;color:var(--muted)}
+    nav a:hover,nav a.active{background:#16202d;color:var(--text)}
+    .btn{appearance:none;border:0;border-radius:14px;padding:12px 16px;font-weight:600;cursor:pointer}
+    .btn.brand{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#00110f}
+    .btn.ghost{background:#16202d;color:var(--text)}
+    .btn.danger{background:var(--danger);color:white}
+
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:42px 0}
+    .hero-card{background:radial-gradient(1200px 400px at 10% 10%,rgba(45,212,191,.15),transparent),radial-gradient(600px 400px at 90% 20%,rgba(96,165,250,.15),transparent);border:1px solid #1f2632;padding:28px;border-radius:var(--radius)}
+    .hero h1{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 8px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .card{background:var(--card);border:1px solid #1f2632;border-radius:var(--radius);padding:18px}
+    .grid{display:grid;gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 960px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width: 640px){.grid.cols-3,.grid.cols-2{grid-template-columns:1fr}}
+
+    section{padding:42px 0}
+    .section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+    .section-title h2{margin:0;font-size:26px}
+    .muted{color:var(--muted)}
+
+    /* Menu */
+    .menu-filters{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+    .chip{border:1px solid #253046;padding:8px 12px;border-radius:999px;cursor:pointer;color:var(--muted)}
+    .chip.active,.chip:hover{background:#16202d;color:var(--text)}
+    .menu-item{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center}
+    .menu-item img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+    .price{font-weight:700}
+
+    /* Cart */
+    .cart{position:sticky;top:92px}
+    .cart-row{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin:8px 0}
+    .qty{display:flex;align-items:center;gap:8px}
+    .qty button{width:28px;height:28px;border-radius:8px}
+    .total{display:flex;justify-content:space-between;border-top:1px dashed #2a3446;padding-top:12px;margin-top:12px;font-weight:700}
+
+    /* Rooms */
+    .room{display:grid;grid-template-columns:160px 1fr auto;gap:12px;align-items:center}
+    .room img{width:160px;height:110px;border-radius:14px;object-fit:cover}
+
+    /* Offers */
+    .offer{display:flex;gap:14px;align-items:center}
+    .badge{background:#16202d;color:var(--accent);border:1px dashed var(--accent);padding:4px 10px;border-radius:999px;font-weight:700}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+    .gallery img{height:120px;object-fit:cover;border-radius:12px}
+    @media (max-width: 960px){.gallery{grid-template-columns:repeat(3,1fr)}}
+
+    /* Forms */
+    label{display:block;margin:8px 0 4px;color:var(--muted)}
+    input,select,textarea{width:100%;background:#0c121a;border:1px solid #1f2632;border-radius:12px;padding:10px;color:var(--text)}
+    form{display:grid;gap:12px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:640px){.two{grid-template-columns:1fr}}
+
+    footer{border-top:1px solid #1f2632;padding:28px 0;color:var(--muted)}
+    .flag{width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px #1f2632 inset}
+    .flags{display:flex;gap:8px;align-items:center}
+    .note{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">TE</div>
+        <strong>TED'S EATERY HOTEL</strong>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Food</a></li>
+          <li><a href="#order">Order Online</a></li>
+          <li><a href="#rooms">Accommodation</a></li>
+          <li><a href="#offers">Offers</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+          
+        </ul>
+      </nav>
+      <div class="flags" title="We welcome guests from everywhere!">
+        <img class="flag" src="https://flagcdn.com/w20/ke.png" alt="Kenya"/>
+        <img class="flag" src="https://flagcdn.com/w20/gb.png" alt="UK"/>
+        <img class="flag" src="https://flagcdn.com/w20/fr.png" alt="France"/>
+        <img class="flag" src="https://flagcdn.com/w20/de.png" alt="Germany"/>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Karibu! Welcome to Ted's Eatery Hotel</h1>
+        <p>Where hospitality meets flavor. We serve beloved local dishes and international cuisine, offer fast delivery, and provide comfortable rooms for business and leisure travelers. Everyone is welcome — from within and abroad.</p>
+        <div class="cta">
+          <a class="btn brand" href="#rooms">Book Accommodation</a>
+          <a class="btn ghost" href="#order">Order Food Online</a>
+        </div>
+        <p class="note">Open daily · Secure online payments (M-Pesa, card) · Multilingual staff</p>
+      </div>
+      <div class="grid cols-1">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1543352634-8730cde58b55?q=80&w=1200&auto=format&fit=crop" alt="Signature dish" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div>
+              <strong>Chef's Platter</strong>
+              <div class="muted">Nyama choma · Salad · Chips masala</div>
+            </div>
+            <a class="btn brand" href="#order">Get Delivery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-title">
+        <h2>About Us</h2>
+        <span class="muted">Since 2023 · Migori County</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="card"><strong>Our Story</strong><p class="muted">Rooted in Kenyan warmth, our hotel blends local culture with global standards. We welcome backpackers, families, executives and tour groups.</p></div>
+        <div class="card"><strong>Our Services</strong><p class="muted">Restaurant & café, room service, airport pickup, tours, conference room, laundry, and 24/7 reception.</p></div>
+        <div class="card"><strong>Accepted Payments</strong><p class="muted">M-Pesa, Visa, MasterCard, PayPal. All prices shown in KES; currency converter available during checkout.</p></div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="section-title">
+        <h2>Food & Drinks</h2>
+        <span class="muted">Local favorites & international classics</span>
+      </div>
+      <div class="menu-filters" id="menuFilters"></div>
+      <div class="grid cols-3" id="menuGrid"></div>
+    </section>
+
+    <section id="order">
+      <div class="section-title">
+        <h2>Online Ordering & Delivery</h2>
+        <span class="muted">Fast delivery across the city</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="card" style="grid-column: span 2;">
+          <h3>Your Cart</h3>
+          <div id="cartItems"></div>
+          <div class="total"><span>Subtotal</span><span id="subtotal">KES 0</span></div>
+          <div class="two">
+            <div>
+              <label for="deliveryArea">Delivery Area</label>
+              <select id="deliveryArea">
+                <option value="0">Pick-up (Free)</option>
+                <option value="150">CBD · KES 150</option>
+                <option value="250">Kisumu · KES 700</option>
+                <option value="300">Nairobi · KES 1500</option>
+              </select>
+            </div>
+            <div>
+              <label for="promo">Promo Code</label>
+              <input id="promo" placeholder="e.g., WELCOME10"/>
+            </div>
+          </div>
+          <div class="total"><span>Delivery</span><span id="deliveryFee">KES 0</span></div>
+          <div class="total"><span>Discount</span><span id="discount">- KES 0</span></div>
+          <div class="total" style="font-size:20px"><span>Total</span><span id="grandTotal">KES 0</span></div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn ghost" id="saveCartBtn" title="Save for later">Save Cart</button>
+            <button class="btn brand" id="checkoutBtn">Proceed to Checkout</button>
+            <button class="btn danger" id="clearCartBtn">Clear Cart</button>
+          </div>
+          <p class="note">Accepted: M-Pesa, cards. Taxes included. International guests can toggle currency in checkout.</p>
+        </div>
+        <div class="card cart">
+          <h3>Delivery Details</h3>
+          <form id="deliveryForm">
+            <label>Name</label>
+            <input required placeholder="Full name"/>
+            <label>Phone / WhatsApp</label>
+            <input required placeholder="e.g., +2547..."/>
+            <label>Address</label>
+            <input required placeholder="Street & building"/>
+            <label>Delivery Notes</label>
+            <textarea placeholder="Any special instructions?"></textarea>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="rooms">
+      <div class="section-title">
+        <h2>Accommodation</h2>
+        <span class="muted">Comfortable rooms for every traveler</span>
+      </div>
+      <div class="grid cols-2" id="roomsGrid"></div>
+      <div class="card" style="margin-top:18px">
+        <h3>Reserve a Room</h3>
+        <form id="bookingForm">
+          <div class="two">
+            <div>
+              <label>Check-in</label>
+              <input type="date" id="checkin" required />
+            </div>
+            <div>
+              <label>Check-out</label>
+              <input type="date" id="checkout" required />
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label>Guests</label>
+              <select id="guests" required>
+                <option>1</option><option>2</option><option>3</option><option>4</option>
+              </select>
+            </div>
+            <div>
+              <label>Room Type</label>
+              <select id="roomType" required></select>
+            </div>
+          </div>
+          <div class="two">
+            <div>
+              <label>Your Name</label>
+              <input id="guestName" placeholder="Full name" required />
+            </div>
+            <div>
+              <label>Email</label>
+              <input id="guestEmail" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <button class="btn brand" type="submit">Book Now</button>
+          <p class="note">We’ll email a confirmation. Free cancellation within 24 hours.</p>
+        </form>
+      </div>
+    </section>
+ 
+    <section id="offers">
+      <div class="section-title">
+        <h2>Special Offers</h2>
+        <span class="muted">Save on meals & stays</span>
+      </div>
+      <div class="grid cols-3" id="offersGrid"></div>
+    </section>
+
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Gallery</h2>
+        <span class="muted">A glimpse of our spaces</span>
+      </div>
+      <div class="gallery">
+        <img src="ANNIVERSARY.jpg" class="rounded mb-4" alt="ANNIVERSARY">
+        <img src="CAKE.jpg" class="rounded mb-4" alt="CAKE">
+        <img src="CHICKEN.jpg" class="rounded mb-4" alt="CHICKEN">
+        <img src="CHIPS.jpg" class="rounded mb-4" alt="CHIPS">
+        <img src="GREEN.jpg" class="rounded mb-4" alt="GREENS">
+        <img src="JUICE.jpg" class="rounded mb-4" alt="JUICE">
+        <img src="SAMAKI.jpg" class="rounded mb-4" alt="SAMAKI">
+         <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?q=80&w=1200&auto=format&fit=crop" alt="Lobby">
+        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" alt="Deluxe room">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop" alt="Poolside">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Breakfast">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Restaurant">
+        <img src="https://images.unsplash.com/photo-1496412705862-e0088f16f791?q=80&w=1200&auto=format&fit=crop" alt="Dinner">
+      </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <span class="muted">We’d love to hear from you</span>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Get in Touch</h3>
+          <p class="muted">Phone: +254 705 678727<br>Email: tedseatery@gmail.com<br>WhatsApp available</p>
+          <p><strong>Address</strong><br><span class="muted">Ted's Eatery Mig, Migori</span></p>
+          <div class="offer" style="margin-top:10px"><span class="badge">24/7</span><span>Reception & Room Service</span></div>
+        </div>
+        <div class="card" style="grid-column: span 2;">
+          <h3>Quick Message</h3>
+          <form id="contactForm">
+            <div class="two">
+              <div><label>Name</label><input required placeholder="Your name"/></div>
+              <div><label>Email</label><input required type="email" placeholder="you@example.com"/></div>
+            </div>
+            <label>Message</label>
+            <textarea rows="4" required placeholder="How can we help?"></textarea>
+            <button class="btn brand" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Ted's Eatery Hotel. All rights reserved.</div>
+      <div class="muted">Karibu sana — We proudly welcome guests from all nations.</div>
+    </div>
+  </footer>
+
+  <dialog id="modal" style="border:none;border-radius:16px;padding:0;max-width:520px;width:92%">
+    <div style="background:#0c0f14;color:#e6edf5;border:1px solid #1f2632;border-radius:16px;overflow:hidden">
+      <div style="padding:18px 18px 8px;font-weight:700">Success</div>
+      <div style="padding:0 18px 18px;color:#7f8ea3" id="modalText">Your request has been submitted.</div>
+      <div style="display:flex;justify-content:flex-end;padding:12px 18px;background:#0a0d12;border-top:1px solid #1f2632"><button class="btn brand" onclick="closeModal()">OK</button></div>
+    </div>
+  </dialog>
+
+  <script>
+  // --- Data ---
+  const MENU = [
+    {id:'1', name:'Nyama Choma', cat:'Local', price:850, img:'https://images.unsplash.com/photo-1543332164-6e82f355bad8?q=80&w=1200&auto=format&fit=crop', desc:'Grilled goat/beef, kachumbari'},
+    {id:'2', name:'Ugali & Sukuma', cat:'Local', price:400, img:'https://images.unsplash.com/photo-1617093727343-374698b1f4b1?q=80&w=1200&auto=format&fit=crop', desc:'Cornmeal with greens'},
+    {id:'3', name:'Pilau', cat:'Local', price:600, img:'https://images.unsplash.com/photo-1604908554039-cd68dd2b7e76?q=80&w=1200&auto=format&fit=crop', desc:'Spiced rice, beef or chicken'},
+    {
